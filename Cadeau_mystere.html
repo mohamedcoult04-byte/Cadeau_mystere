@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadeau Mystère BCPST 1 - Résultat Confidentiel</title>
+    <style>
+        /* Styles de base */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #2a2a2a;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #FFD700; /* Jaune Or */
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #cccccc;
+        }
+        label strong {
+             color: #FFD700; /* Le rend jaune, comme le titre, pour insister */
+             font-weight: bold; 
+        }
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #555;
+            border-radius: 8px;
+            background-color: #3a3a3a;
+            color: #f0f0f0;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        button {
+            background-color: #00CC99;
+            color: #1a1a1a;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #00A37A;
+        }
+        /* Zone de résultat */
+        #resultat {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #FF6666;
+            border-radius: 8px;
+            min-height: 50px;
+            font-size: 1.2em;
+        }
+        #resultat strong {
+            display: block;
+            font-size: 1.8em;
+            color: #FF6666;
+            margin-top: 10px;
+        }
+        .message-success {
+            color: #00CC99;
+        }
+        .message-error {
+            color: #FF6666;
+        }
+        /* Style pour la signature */
+        .footer-signature {
+            color: #666; /* Gris doux pour la discrétion */
+            font-size: 0.8em;
+            position: absolute; 
+            bottom: 10px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cadeau Mystère BCPST 1</h1> 
+    
+    <label for="matricule">Entrez votre <strong>MATRICULE</strong> pour découvrir à qui vous offrez un cadeau :</label>
+    
+    <input type="text" id="matricule" placeholder="Ex: 25INP00817" maxlength="10">
+    <button onclick="afficherResultat()">Découvrir</button>
+
+    <div id="resultat">
+        Entrez votre code pour commencer.
+    </div>
+</div>
+
+<div class="footer-signature">
+    Made by Momo0345
+</div>
+  
+<script>
+    // --- PARTIE TIRAGE FINAL (97 PAIRS) ---
+    // Clé = Matricule Donneur | Valeur = Nom Receveur
+    const ATTRIBUTIONS = 
+        {
+            "25INP00510": "BEDIA NANCY",
+            "25INP01056": "OTOKORE MARIE-PIERRE",
+            "25INP00534": "LINGANI SALIF",
+            "25INP00278": "KOUAMÉ YANNICK",
+            "25INP00656": "OYEDOU ANGE",
+            "25INP01103": "KOUAKOU MARIA",
+            "25INP00426": "YAO RENÉ",
+            "25INP00672": "AKOBE LOUISE",
+            "25INP00942": "DIOMANDE SOULEYMANE",
+            "25INP00329": "COULIBALY MARIAM",
+            "25INP01126": "BOA YOHAN",
+            "25INP00836": "GNACADJA KOUASSI",
+            "25INP00406": "ZOROM AÏCHATOU",
+            "25INP00359": "AMANI MARC",
+            "25INP00817": "COULIBALY MOHAMED",
+            "25INP00585": "COULIBALY SARAH",
+            "25INP01062": "GONKANOU EMMAÜS",
+            "25INP00847": "N'CHO AUDREY",
+            "25INP00276": "BAKAYOKO NACANDIA",
+            "25INP00658": "KPAI JEMIMA",
+            "25INP01364": "COULIBALY FAHADJA",
+            "25INP00895": "KROU ROSAIN",
+            "25INP00714": "AKATCHI MAELLE",
+            "25INP00516": "KOUADIO JEAN-MARC",
+            "25INP00929": "IRIE DJEHIFFE",
+            "25INP01122": "KAMBIRÉ DANY",
+            "25INP00399": "ADJOUBLE CHRIST",
+            "25INP01367": "TOSSOU ELIEZER",
+            "25INP00849": "N'GUESSAN ARNOLD",
+            "25INP00868": "HALIMATOU DIALLO",
+            "25INP00456": "DOUDOU AURÈLE",
+            "25INP00473": "SYLLA SAMBA",
+            "25INP00368": "KOTIA KASSIBRA",
+            "25INP00842": "TOMÉ MAKADO",
+            "25INP01164": "DIOUE ROCH",
+            "25INP00721": "KADJO AURELIE",
+            "25INP00313": "ALANGBA OSÉÉ",
+            "25INP00761": "KONAN DANIEL",
+            "25INP01212": "DOSSO LASSINA",
+            "25INP00811": "KOUADIO MOAYE",
+            "25INP00450": "MAHMOUD BAH",
+            "25INP00300": "KORE MARISHITEN",
+            "25INP00375": "GBAZOGA ANGE",
+            "25INP00816": "ABOZAN PAULE",
+            "25INP00801": "TANO SAPHIR",
+            "25INP00379": "YAO KEMOUEL",
+            "25INP01208": "LAUBOUET AURIANE",
+            "25INP01128": "YAO SOURALE",
+            "25INP00401": "KONE ZIE",
+            "25INP00772": "COULIBALY KADIDJATOU",
+            "25INP00742": "TOURE MARIMA",
+            "25INP00488": "SIB BENEDICTE",
+            "25INP00641": "KOUAME MARIE-CHRISTELLE",
+            "25INP00698": "PALASSONGUE FABRICE",
+            "25INP00602": "YAHAYA HAMISSOU",
+            "25INP00353": "KONATE MOUSSA DJIBRIL",
+            "25INP00364": "BLEDOUMI API",
+            "25INP00524": "KOUADIO ELIANA",
+            "25INP00935": "TOYO ABDOUL-AZIZ",
+            "25INP00532": "ADZOYI MAWUKO",
+            "25INP00745": "DAKOURI CHRIST",
+            "25INP00438": "BOSSO ELYSEE",
+            "25INP01205": "BONI GRÂCE",
+            "25INP00696": "AMANI ANGE",
+            "25INP01067": "KOIKOI GUILAVOGUI",
+            "25INP01021": "SORO MANOËL",
+            "25INP00610": "DIABY MUSTAPHA",
+            "25INP00684": "ASSEMIAN CYRILLE",
+            "25INP00467": "OUATTARA DAHIGUÉ",
+            "25INP00838": "TRAORE KHADIDIA",
+            "25INP00991": "N'GUESSAN EVE-ANGELINE",
+            "25INP00775": "SANGARE ZEÏNABOU",
+            "25INP01024": "TANGBA AHOU",
+            "25INP00583": "SALL HADJA",
+            "25INP00412": "KONATE MOUSSA",
+            "25INP00542": "TRAORE ADAMA",
+            "25INP00746": "DEDOH MARION",
+            "25INP00884": "TIÉ ACHILLE",
+            "25INP00474": "OURA AMENAN",
+            "25INP00568": "LIDAH ALVIN",
+            "25INP00824": "BEZEGO SANDI",
+            "25INP00863": "KOUASSI ELIE",
+            "25INP00780": "KONAN CHRIS",
+            "25INP01365": "LOBA IVANA",
+            "25INP00555": "ASSOUAN MARIE",
+            "25INP01250": "LABA LAURIS",
+            "25INP01089": "KIPRE ANNE",
+            "25INP00953": "KRA AMA",
+            "25INP00973": "ADJOUMANI JEAN PIERRE",
+            "25INP01231": "BALIA METHUSCHELA",
+            "25INP00570": "SIHO DANIEL",
+            "25INP00400": "KOULAÏ ADELPHE",
+            "25INP00980": "KOUASSI CHRIST",
+            "25INP01363": "SORO CARINE",
+            "25INP00829": "ADINGRA MARIE-ELLA",
+            "25INP00723": "OUATTARA CHESSOGOKA",
+            "25INP01366": "ITABI ROFIA"
+        };
+
+    function afficherResultat() {
+        const inputElement = document.getElementById('matricule');
+        const resultatElement = document.getElementById('resultat');
+        
+        // Correction ajoutée pour la compatibilité iOS/Mobile
+        if (document.activeElement !== inputElement) {
+             inputElement.focus();
+             inputElement.blur(); 
+        }
+
+        // Nettoyage et normalisation du matricule
+        const matricule = inputElement.value.trim().toUpperCase();
+
+        if (matricule.length < 9) {
+            resultatElement.innerHTML = '<span class="message-error">Veuillez entrer un matricule complet et valide (Ex: 25INP00817).</span>';
+            return;
+        }
+
+        const destinataire = ATTRIBUTIONS[matricule];
+
+        if (destinataire) {
+            resultatElement.innerHTML = `
+                <span class="message-success">Félicitations ! Vous offrez un cadeau à :</span>
+                <strong style="color: #FF6666;">${destinataire}</strong>
+            `;
+        } else {
+            resultatElement.innerHTML = `
+                <span class="message-error">Matricule non trouvé. Vérifiez votre code.</span>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
